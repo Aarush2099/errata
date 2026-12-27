@@ -14,6 +14,13 @@ def truth(folder):
     return json.loads((folder / "truth.json").read_text())
 
 
+def identity(item):
+    if not item:
+        return ()
+    p, col, key, value = item
+    return p, col.casefold(), key.casefold(), value
+
+
 def localized(r, t):
     if r.get("verdict") != "DISCREPANCY":
         return False
@@ -28,19 +35,20 @@ def localized(r, t):
             c.get("group_by", "zone"),
             c.get("group", c.get("zone")),
         )
+        item = identity(item)
         expected[item] = D(c["reported_raw"].rstrip("%"))
         if t.get("planted"):
-            if list(item) == t["planted"]:
+            if item == identity(t["planted"]):
                 target.append(item)
         elif str(expected[item]) == t["bad"]:
             target.append(item)
     figures = [c for c in r["findings"] if c["source_type"] == "figure"]
     if len(target) != 1 or len(figures) != len(expected):
         return False
-    if Counter(tuple(c.get("item") or []) for c in figures) != Counter(expected.keys()):
+    if Counter(identity(c.get("item")) for c in figures) != Counter(expected.keys()):
         return False
     for c in figures:
-        key = tuple(c["item"])
+        key = identity(c["item"])
         if c["verdict"] != ("DISCREPANCY" if key in target else "PASS"):
             return False
         if (

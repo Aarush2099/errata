@@ -172,6 +172,8 @@ class ChartFix(unittest.TestCase):
             r = dict(verdict=v, findings=cards)
             truth = dict(claims=claims, planted=[1, "reference", "zone", "B"])
             self.assertTrue(localized(r, truth))
+            cards[-5]["item"][2] = "Zone"
+            self.assertTrue(localized(r, truth))
             cards[-3]["verdict"] = "DISCREPANCY"
             self.assertFalse(localized(r, truth))
             cards[-5]["verdict"] = "PASS"

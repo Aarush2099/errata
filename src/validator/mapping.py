@@ -63,6 +63,8 @@ def resolve(c, headers):
         if not value or filters.get(key, value) != value:
             raise ValueError("Missing or conflicting group")
         filters[key] = value
+        c["group_by"] = key
+        c["group"] = value
     unit = c.get("unit", "").lower()
     percent = bool(
         PERCENT.search(title)

@@ -1,0 +1,29 @@
+{
+  "title": "Harbour demand under network shift",
+  "seed": 10415,
+  "category": "table",
+  "kind": "mean2",
+  "verdict": "DISCREPANCY",
+  "bad": null,
+  "pages": 2,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "63",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.705",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 2
+    }
+  ]
+}

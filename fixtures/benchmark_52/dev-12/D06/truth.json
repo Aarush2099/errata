@@ -1,0 +1,29 @@
+{
+  "title": "Runoff monitoring under seasonal drift",
+  "seed": 406,
+  "category": "table",
+  "kind": "round",
+  "verdict": "DISCREPANCY",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "50",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.84",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    }
+  ]
+}

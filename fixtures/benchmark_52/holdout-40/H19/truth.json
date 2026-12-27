@@ -1,0 +1,56 @@
+{
+  "title": "Depot demand under network shift",
+  "seed": 10419,
+  "category": "split",
+  "kind": "overlap",
+  "verdict": "DISCREPANCY",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "115",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.814",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "82.1%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "A",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "81.3%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "B",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "80.7%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "C",
+      "source_type": "figure",
+      "page": 1
+    }
+  ]
+}

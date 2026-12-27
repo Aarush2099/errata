@@ -1,0 +1,29 @@
+{
+  "title": "Sidewalk-access demand under network shift",
+  "seed": 10436,
+  "category": "insufficient",
+  "kind": "unavailable",
+  "verdict": "ABSTAIN",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "72",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.52",
+      "column": "transfer",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    }
+  ]
+}

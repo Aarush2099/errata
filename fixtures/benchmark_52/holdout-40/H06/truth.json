@@ -1,0 +1,56 @@
+{
+  "title": "Bridge demand under network shift",
+  "seed": 10406,
+  "category": "clean",
+  "kind": "cleanline",
+  "verdict": "PASS",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "114",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.649",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "65.7%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "A",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "63.9%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "B",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "65.2%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "C",
+      "source_type": "figure",
+      "page": 1
+    }
+  ]
+}

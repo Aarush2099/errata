@@ -1,0 +1,29 @@
+{
+  "title": "Drought monitoring under seasonal drift",
+  "seed": 412,
+  "category": "insufficient",
+  "kind": "na",
+  "verdict": "ABSTAIN",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "34",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.71",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    }
+  ]
+}

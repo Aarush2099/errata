@@ -1,0 +1,56 @@
+{
+  "title": "Dispatch demand under network shift",
+  "seed": 10427,
+  "category": "figure_mismatch_bug",
+  "kind": "bar",
+  "verdict": "DISCREPANCY",
+  "bad": "86.3",
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "27",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.798",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "78.2%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "A",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "82.3%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "B",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "86.3%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "C",
+      "source_type": "figure",
+      "page": 1
+    }
+  ]
+}

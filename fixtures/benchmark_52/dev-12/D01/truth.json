@@ -1,0 +1,56 @@
+{
+  "title": "Canopy monitoring under seasonal drift",
+  "seed": 401,
+  "category": "clean",
+  "kind": "standard",
+  "verdict": "PASS",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "32",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "76.4%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "77.6%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "A",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "75.0%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "B",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "76.8%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "C",
+      "source_type": "figure",
+      "page": 1
+    }
+  ]
+}

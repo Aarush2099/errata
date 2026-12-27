@@ -1,0 +1,56 @@
+{
+  "title": "Turbidity monitoring under seasonal drift",
+  "seed": 404,
+  "category": "table",
+  "kind": "mean",
+  "verdict": "DISCREPANCY",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "40",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.700",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "64.4%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "A",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "66.7%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "B",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "66.0%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "C",
+      "source_type": "figure",
+      "page": 1
+    }
+  ]
+}

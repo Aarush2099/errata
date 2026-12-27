@@ -1,0 +1,29 @@
+{
+  "title": "Turnstile demand under network shift",
+  "seed": 10425,
+  "category": "split",
+  "kind": "null",
+  "verdict": "DISCREPANCY",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "49",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "64.6%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    }
+  ]
+}

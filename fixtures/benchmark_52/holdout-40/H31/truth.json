@@ -1,0 +1,83 @@
+{
+  "title": "Tollway demand under network shift",
+  "seed": 10431,
+  "category": "figure_mismatch_bug",
+  "kind": "grouped2",
+  "verdict": "DISCREPANCY",
+  "bad": "73.5",
+  "pages": 2,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "79",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.738",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 2
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "73.6%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "A",
+      "source_type": "figure",
+      "page": 2
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "73.9%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "B",
+      "source_type": "figure",
+      "page": 2
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "73.7%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "C",
+      "source_type": "figure",
+      "page": 2
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "73.5%",
+      "column": "reference",
+      "metric": "mean",
+      "zone": "A",
+      "source_type": "figure",
+      "page": 2
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "65.2%",
+      "column": "reference",
+      "metric": "mean",
+      "zone": "B",
+      "source_type": "figure",
+      "page": 2
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "62.5%",
+      "column": "reference",
+      "metric": "mean",
+      "zone": "C",
+      "source_type": "figure",
+      "page": 2
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Rail demand under network shift",
+  "seed": 10409,
+  "category": "clean",
+  "kind": "cleanf1",
+  "verdict": "PASS",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "33",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Macro F1",
+      "reported_raw": "0.718",
+      "column": "actual",
+      "metric": "macro_f1",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    }
+  ]
+}

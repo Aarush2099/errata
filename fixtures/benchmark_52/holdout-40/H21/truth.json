@@ -1,0 +1,29 @@
+{
+  "title": "Conveyor demand under network shift",
+  "seed": 10421,
+  "category": "split",
+  "kind": "mixed",
+  "verdict": "DISCREPANCY",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "93",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "81.3%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    }
+  ]
+}

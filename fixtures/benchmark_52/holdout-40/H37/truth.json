@@ -1,0 +1,29 @@
+{
+  "title": "Monorail demand under network shift",
+  "seed": 10437,
+  "category": "insufficient",
+  "kind": "na",
+  "verdict": "ABSTAIN",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "109",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.70",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    }
+  ]
+}

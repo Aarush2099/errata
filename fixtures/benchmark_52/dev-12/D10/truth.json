@@ -1,0 +1,56 @@
+{
+  "title": "Watershed monitoring under seasonal drift",
+  "seed": 410,
+  "category": "figure_mismatch_bug",
+  "kind": "line",
+  "verdict": "DISCREPANCY",
+  "bad": "74.7",
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "65",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.675",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "74.7%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "A",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "68.5%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "B",
+      "source_type": "figure",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "66.5%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "C",
+      "source_type": "figure",
+      "page": 1
+    }
+  ]
+}

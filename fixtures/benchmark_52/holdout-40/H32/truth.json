@@ -1,0 +1,56 @@
+{
+  "title": "Parking demand under network shift",
+  "seed": 10432,
+  "category": "figure_mismatch_bug",
+  "kind": "bar2",
+  "verdict": "DISCREPANCY",
+  "bad": "74.5",
+  "pages": 2,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "116",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.678",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 2
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "68.4%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "A",
+      "source_type": "figure",
+      "page": 2
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "74.5%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "B",
+      "source_type": "figure",
+      "page": 2
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "67.8%",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "C",
+      "source_type": "figure",
+      "page": 2
+    }
+  ]
+}

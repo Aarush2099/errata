@@ -1,0 +1,29 @@
+{
+  "title": "Shuttle demand under network shift",
+  "seed": 10435,
+  "category": "insufficient",
+  "kind": "absent",
+  "verdict": "ABSTAIN",
+  "bad": null,
+  "pages": 2,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "35",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.75",
+      "column": "ablation",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 2
+    }
+  ]
+}

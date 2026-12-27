@@ -24,6 +24,7 @@ pillow==13.0.0
 pydantic==2.14.4
 pydantic-core==2.50.5
 pyparsing==3.3.4
+pypdf==7.4.2
 pypdfium2==5.16.1
 python-dateutil==4.0.0
 python-dotenv==1.2.5

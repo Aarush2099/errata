@@ -1,0 +1,29 @@
+{
+  "title": "Fleet demand under network shift",
+  "seed": 10439,
+  "category": "insufficient",
+  "kind": "empty",
+  "verdict": "ABSTAIN",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "87",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "0.72",
+      "column": "confidence",
+      "metric": "mean",
+      "zone": "D",
+      "source_type": "table",
+      "page": 1
+    }
+  ]
+}

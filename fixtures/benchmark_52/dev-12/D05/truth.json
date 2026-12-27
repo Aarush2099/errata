@@ -1,0 +1,29 @@
+{
+  "title": "Frost monitoring under seasonal drift",
+  "seed": 405,
+  "category": "table",
+  "kind": "count",
+  "verdict": "DISCREPANCY",
+  "bad": null,
+  "pages": 2,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "39",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Mean",
+      "reported_raw": "66.4%",
+      "column": "reliability",
+      "metric": "mean",
+      "zone": "",
+      "source_type": "table",
+      "page": 2
+    }
+  ]
+}

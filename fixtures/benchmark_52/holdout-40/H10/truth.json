@@ -1,0 +1,29 @@
+{
+  "title": "Ferry demand under network shift",
+  "seed": 10410,
+  "category": "clean",
+  "kind": "cleanstd",
+  "verdict": "PASS",
+  "bad": null,
+  "pages": 1,
+  "claims": [
+    {
+      "label": "Observations",
+      "reported_raw": "120",
+      "column": "id",
+      "metric": "n",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    },
+    {
+      "label": "Sample std",
+      "reported_raw": "0.052",
+      "column": "confidence",
+      "metric": "std",
+      "zone": "",
+      "source_type": "table",
+      "page": 1
+    }
+  ]
+}

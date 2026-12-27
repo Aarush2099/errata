@@ -4,7 +4,11 @@ Every table, figure, and split checked against the raw data.
 
 ## Live demo
 
-Live demo pending. Allow 30–60 seconds for a [Render Free](https://render.com/docs/free) cold start. Open Figure mismatch and expand the proof. All five samples and Reverify cost $0. The desk displays historical inference receipts. Only optional live uploads use visitor credits.
+[Open the Errata audit desk](https://errata-audit.onrender.com/). Allow 30–60 seconds for a [Render Free](https://render.com/docs/free) cold start. Open Figure mismatch and expand the proof. All five samples and Reverify cost $0. The desk displays historical inference receipts. Only optional live uploads use visitor credits.
+
+### Screenshots from the live desk
+
+[Figure mismatch](docs/screenshots/01-figure-discrepancy-desk.png) · [Split leakage](docs/screenshots/02-split-leakage-audit.png) · [Missing evidence](docs/screenshots/03-fail-closed-abstain.png) · [Benchmark](docs/screenshots/04-frozen-benchmark-evidence.png)
 
 ## How a claim is checked
 
@@ -99,7 +103,7 @@ Scores are rounded half up to reported precision. Use % explicitly for
 percentages. The viewer previews the first 100 rows and up to 1,000 IDs
 per split. Validation processes up to 50,000 rows and 256 columns.
 
-## Deployment preparation
+## Deployment
 
 Dockerfile uses requirements-web.txt and a restricted build context.
 Run locally with Docker:

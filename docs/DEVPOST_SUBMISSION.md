@@ -44,7 +44,7 @@ Python, FastAPI, PDFium, JavaScript, Docker, Render, Nebius Token Factory, NVIDI
 
 [MIT repository](https://github.com/Aarush2099/errata) · [Frozen report](benchmark_report.md)
 
-Live demo pending. Allow 30–60 seconds for a Render Free cold start. Choose a sample and click Reverify. The recorded model cost is historical.
+[Open the Errata audit desk](https://errata-audit.onrender.com/). Allow 30–60 seconds for a Render Free cold start. Choose a sample and click Reverify. The recorded model cost is historical.
 
 ```sh
 git clone https://github.com/Aarush2099/errata.git

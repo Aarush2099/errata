@@ -1,3 +1,5 @@
+# Section A / Preserved v1 frozen holdout (bdcd468)
+
 # Errata / Phase 3 paired synthetic benchmark
 
 | Split | System | Accuracy | Precision | Recall | F1 | Clean FPR | Abstain accuracy | Unscored |
@@ -149,3 +151,82 @@ original=b.breakdown
 b.breakdown=tally
 b.report()
 ~~~
+
+
+# Section B / Unseen holdout-40-v2
+
+Phase 3B compared the same model and reasoning-off setting across both arms. The VLM saw the page images and CSV headers only. The text-only arm received the PDF text, CSV and manifest. These are different synthetic cases from v1. The change in scores is descriptive and cannot by itself isolate the effect of the repair.
+
+| Split | System | Accuracy | Precision | Recall | F1 | Clean FPR | Abstain accuracy | Unscored | Exact localization |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dev initial | vlm_deterministic | 9/12 (75.0%) | 5/5 (100.0%) | 5/7 (71.4%) | 0.833 | 0/3 (0.0%) | 2/2 (100.0%) | 0 | 0/2 |
+| dev corrected | vlm_deterministic | 12/12 (100.0%) | 7/7 (100.0%) | 7/7 (100.0%) | 1.000 | 0/3 (0.0%) | 2/2 (100.0%) | 0 | 2/2 |
+| holdout-40-v2 | text_only_llm | 24/40 (60.0%) | 22/36 (61.1%) | 22/24 (91.7%) | 0.733 | 8/10 (80.0%) | 0/6 (0.0%) | 0 | n/a |
+| holdout-40-v2 | vlm_deterministic | 22/40 (55.0%) | 16/16 (100.0%) | 16/24 (66.7%) | 0.800 | 0/10 (0.0%) | 6/6 (100.0%) | 0 | 8/8 |
+
+
+| Category | System | Correct | Precision | Recall | F1 | PASS | DISCREPANCY | ABSTAIN | Unscored |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| clean | text_only_llm | 2/10 (20.0%) | 0/8 (0.0%) | n/a | 0.000 | 2 | 8 | 0 | 0 |
+| table | text_only_llm | 6/8 (75.0%) | 6/6 (100.0%) | 6/8 (75.0%) | 0.857 | 2 | 6 | 0 | 0 |
+| split | text_only_llm | 8/8 (100.0%) | 8/8 (100.0%) | 8/8 (100.0%) | 1.000 | 0 | 8 | 0 | 0 |
+| figure_mismatch_bug | text_only_llm | 8/8 (100.0%) | 8/8 (100.0%) | 8/8 (100.0%) | 1.000 | 0 | 8 | 0 | 0 |
+| insufficient | text_only_llm | 0/6 (0.0%) | 0/6 (0.0%) | n/a | 0.000 | 0 | 6 | 0 | 0 |
+| clean | vlm_deterministic | 0/10 (0.0%) | n/a | n/a | n/a | 0 | 0 | 10 | 0 |
+| table | vlm_deterministic | 0/8 (0.0%) | n/a | 0/8 (0.0%) | 0.000 | 0 | 0 | 8 | 0 |
+| split | vlm_deterministic | 8/8 (100.0%) | 8/8 (100.0%) | 8/8 (100.0%) | 1.000 | 0 | 8 | 0 | 0 |
+| figure_mismatch_bug | vlm_deterministic | 8/8 (100.0%) | 8/8 (100.0%) | 8/8 (100.0%) | 1.000 | 0 | 8 | 0 | 0 |
+| insufficient | vlm_deterministic | 6/6 (100.0%) | n/a | n/a | n/a | 0 | 0 | 6 | 0 |
+
+
+| Split | System | Mean s | p50 s | p95 s | Length | Invalid | Input | Output | USD |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dev initial | vlm_deterministic | 2.141 | 2.194 | 2.478 | 0 | 0 | 37266 | 3076 | 0.01394820 |
+| dev corrected | vlm_deterministic | 2.254 | 2.245 | 2.634 | 0 | 0 | 38130 | 3736 | 0.01480140 |
+| holdout-40-v2 | text_only_llm | 1.214 | 1.078 | 1.807 | 0 | 0 | 113415 | 5653 | 0.03911220 |
+| holdout-40-v2 | vlm_deterministic | 2.593 | 2.428 | 4.250 | 0 | 0 | 115540 | 13588 | 0.04689120 |
+
+
+Dev USD 0.02874960. Holdout USD 0.08600340. Total USD 0.11475300. Unresolved reservations 0, held USD 0.00000000. Costs are pre-tax using response usage. Missing cache counts are billed at the full input rate in this estimate.
+
+The initial dev run confused the grouping column with the series. The second run requested a caption and distinct measurement. Offline replay normalized unique case-insensitive grouping headers (Zone and zone) without changing any verdict. Exact localization requires complete one-to-one recovery of the printed page, series, group field, group value and plotted numbers. Only the planted item may be flagged. Every other chart item must pass. The baseline has no structured mark-level output. Undefined ratios are n/a.
+
+## Errata verdict or localization failures
+
+| Case | Variant | Expected | Actual | Finding evidence |
+| --- | --- | --- | --- | --- |
+| V01 | axis | PASS | ABSTAIN | N  33 vs Unavailable Zero rows in denominator after filtering / MEAN  71.1% vs Unavailable Zero rows in denominator after filtering |
+| V02 | near | PASS | ABSTAIN | N  56 vs Unavailable Zero rows in denominator after filtering / MEAN  0.84 vs Unavailable Zero rows in denominator after filtering |
+| V03 | zero | PASS | ABSTAIN | N  79 vs Unavailable Zero rows in denominator after filtering / MEAN  0.701 vs Unavailable Zero rows in denominator after filtering |
+| V04 | bom | PASS | ABSTAIN | N  102 vs Unavailable Zero rows in denominator after filtering / MEAN  0.776 vs Unavailable Zero rows in denominator after filtering |
+| V05 | percent | PASS | ABSTAIN | N  31 vs Unavailable Zero rows in denominator after filtering / MEAN  68.7% vs Unavailable Zero rows in denominator after filtering |
+| V06 | trace | PASS | ABSTAIN | N  54 vs Unavailable Zero rows in denominator after filtering / MEAN  0.729 vs Unavailable Zero rows in denominator after filtering |
+| V07 | twin | PASS | ABSTAIN | N  77 vs Unavailable Zero rows in denominator after filtering / MEAN  0.756 vs Unavailable Zero rows in denominator after filtering |
+| V08 | cleanf1 | PASS | ABSTAIN | N  100 vs Unavailable Zero rows in denominator after filtering / MACRO_F1  0.749 vs Unavailable Zero rows in denominator after filtering |
+| V09 | cleanstd | PASS | ABSTAIN | N  29 vs Unavailable Zero rows in denominator after filtering / STD  0.061 vs Unavailable Zero rows in denominator after filtering |
+| V10 | cleanmean | PASS | ABSTAIN | N  52 vs Unavailable Zero rows in denominator after filtering / MEAN  0.690 vs Unavailable Zero rows in denominator after filtering |
+| V11 | mean | DISCREPANCY | ABSTAIN | N  75 vs Unavailable Zero rows in denominator after filtering / MEAN  75.7% vs Unavailable Zero rows in denominator after filtering |
+| V12 | f1 | DISCREPANCY | ABSTAIN | N  98 vs Unavailable Zero rows in denominator after filtering / MACRO_F1  0.802 vs Unavailable Zero rows in denominator after filtering |
+| V13 | count | DISCREPANCY | ABSTAIN | MEAN  0.768 vs Unavailable Zero rows in denominator after filtering / INCOMPLETE_TABLE  Unavailable vs Unknown Missing count or estimate |
+| V14 | round | DISCREPANCY | ABSTAIN | N  50 vs Unavailable Zero rows in denominator after filtering / MEAN  0.84 vs Unavailable Zero rows in denominator after filtering |
+| V15 | mean2 | DISCREPANCY | ABSTAIN | N  73 vs Unavailable Zero rows in denominator after filtering / MEAN  0.700 vs Unavailable Zero rows in denominator after filtering |
+| V16 | f1b | DISCREPANCY | ABSTAIN | N  96 vs Unavailable Zero rows in denominator after filtering / MACRO_F1  0.825 vs Unavailable Zero rows in denominator after filtering |
+| V17 | count2 | DISCREPANCY | ABSTAIN | N  121 vs Unavailable Zero rows in denominator after filtering / MEAN  0.786 vs Unavailable Zero rows in denominator after filtering |
+| V18 | round2 | DISCREPANCY | ABSTAIN | N  48 vs Unavailable Zero rows in denominator after filtering / MEAN  0.84 vs Unavailable Zero rows in denominator after filtering |
+
+
+Baseline verdict errors: V01, V03, V04, V05, V06, V07, V09, V10, V17, V18, V35, V36, V37, V38, V39, V40.
+
+## Integrity
+
+Freeze 696f4bceafcb7f815c4256ad8998b86d953df388 at 2026-12-28T01:17:14+05:30. First v2 reservation 2026-12-27T19:47:31.750217+00:00.
+
+Fixture SHA-256 before and after b8bc12d5751769977555d960aef85daeefc674a59dafeae6f64eeda933d1ea55. Evaluator SHA-256 before and after a2e9dff44aabb1b95c3b17961896bb0278a879801c2b43c93f1a511c52c9ba6e.
+
+Receipts and reservations are in eval/phase3b. Run python scripts/report_phase3b.py to reproduce this report from local files without inference.
+
+## Interpretation of frozen findings
+
+The 8/8 exact figure localizations meet the chart criterion. Overall accuracy was 22/40, below the text baseline's 24/40. Every clean control and every table bug received ABSTAIN. The zero clean false-positive rate therefore coexists with zero verified clean cases.
+
+Across 79 extracted table claims, 78 used All as a literal category under Load or load. The CSV has K, L and M, so applying that filter selected no observations. V13 additionally omitted the count claim. This affected the interpretation of correctly abstained cases too. The 6/6 insufficient-evidence verdicts cannot establish that the intended missing evidence was identified in each case. No corrective rerun was performed. This interpretation was added after the frozen report tables were generated.

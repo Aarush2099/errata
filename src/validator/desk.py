@@ -83,7 +83,15 @@ def number(x):
     return v / 100 if s.endswith("%") else v
 
 
+from src.validator.mapping import resolve, scale
+
+
 def evaluate(c, rows):
+    if rows:
+        try:
+            c = resolve(c, list(rows[0]))
+        except (ValueError, TypeError, KeyError) as exc:
+            return card(c, "MAPPING", "ABSTAIN", "Unavailable", str(exc))
     m = c["metric"]
     col = c["column"]
     cols = [col]
@@ -178,8 +186,10 @@ def evaluate(c, rows):
         if not shown.is_finite() or abs(shown.as_tuple().exponent) > 100:
             raise ValueError("Invalid reported precision")
         percent = raw.endswith("%") or c["unit"] in ("%", "percent")
-        if percent and (ratio or abs(result) <= 1):
-            result *= 100
+        if percent:
+            result *= 100 if ratio else scale(xs, c.get("csv_unit"))
+            if not c["reported_raw"].endswith("%"):
+                c = dict(c, reported_raw=c["reported_raw"] + "%")
         elif c["unit"] == "fraction" and not ratio and 1 < abs(result) <= 100:
             result /= 100
         if m == "n" and shown != shown.to_integral():
@@ -192,7 +202,17 @@ def evaluate(c, rows):
             c,
             rule,
             "PASS" if rounded == shown else "DISCREPANCY",
-            str(rounded) + ("%" if percent else ""),
+            (
+                str(
+                    result.quantize(
+                        D(1).scaleb(min(-2, shown.as_tuple().exponent - 1)),
+                        rounding=ROUND_HALF_UP,
+                    )
+                )
+                + "%"
+            )
+            if percent
+            else str(rounded),
             proof,
             cols,
         )

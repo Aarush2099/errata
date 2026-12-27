@@ -30,7 +30,7 @@ def table(header, rows):
 
 
 def frac(a, b):
-    return f"{a}/{b} ({a / b:.1%})" if b else "undefined"
+    return f"{a}/{b} ({a / b:.1%})" if b else "n/a"
 
 
 def breakdown(s):
@@ -47,7 +47,7 @@ def breakdown(s):
         frac(sum(r["truth"]["verdict"] == r.get("verdict") for r in s), n),
         frac(tp, found),
         frac(tp, bugs),
-        f"{2 * tp / (found + bugs):.3f}",
+        f"{2 * tp / (found + bugs):.3f}" if found + bugs else "n/a",
         frac(count("PASS", "DISCREPANCY"), count("PASS", None)),
         frac(count("ABSTAIN", "ABSTAIN"), count("ABSTAIN", None)),
         sum(r["status"] != "scored" for r in s),

@@ -271,7 +271,7 @@ def run_live(files, byok):
         if not byok:
             ledger(hold)
         try:
-            reply, t = request(body(image, page), key)
+            reply, t = request(body(image, page, list(rows[0]) if rows else []), key)
             usage = reply["usage"]
             i, o = usage["prompt_tokens"], usage["completion_tokens"]
             if (

@@ -131,7 +131,7 @@ Verbatim first non-PASS card fields for each incorrect Errata verdict, plus the 
 | H33 | DISCREPANCY | ABSTAIN | MEAN | 68.8 | Unavailable | Unmapped column: Mean confidence (%) |
 | H34 | DISCREPANCY | DISCREPANCY | MEAN | 71.3 | 0.7 | sum(confidence) / n = 22.825 / 32 = 0.71328125; n=32; filter={'zone': 'A'}; confidence[:5]=['0.767', '0.789', '0.711', '0.799', '0.660'] |
 
-Eight incorrect verdicts used a chart title or axis label in place of the CSV header. H28 used series names as metric operators. H08 omitted all six percentage signs, causing comparisons between percentages and fractions. H31 and H34 also omitted percentage signs. Each flagged all six bars even though only one was altered. Their correct case labels do not demonstrate reliable visual localization. The text baseline predicted discrepancy in 38 of 40 cases, including every chart case, without seeing the plotted numbers.
+Nine incorrect verdicts used a chart title or axis label in place of the CSV header. H28 used series names as metric operators. H08 omitted all six percentage signs, causing comparisons between percentages and fractions. H31 and H34 also omitted percentage signs. Each flagged all six bars even though only one was altered. Their correct case labels do not demonstrate reliable visual localization. The text baseline predicted discrepancy in 38 of 40 cases, including every chart case, without seeing the plotted numbers.
 
 The first calibration baseline truncated on D03, D06 and D11. Calibration cost across both rounds was $0.14289120. Holdout cost was $0.08536380. Total token count across all calls was 487,052.
 

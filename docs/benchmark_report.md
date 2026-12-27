@@ -230,3 +230,59 @@ Receipts and reservations are in eval/phase3b. Run python scripts/report_phase3b
 The 8/8 exact figure localizations meet the chart criterion. Overall accuracy was 22/40, below the text baseline's 24/40. Every clean control and every table bug received ABSTAIN. The zero clean false-positive rate therefore coexists with zero verified clean cases.
 
 Across 79 extracted table claims, 78 used All as a literal category under Load or load. The CSV has K, L and M, so applying that filter selected no observations. V13 additionally omitted the count claim. This affected the interpretation of correctly abstained cases too. The 6/6 insufficient-evidence verdicts cannot establish that the intended missing evidence was identified in each case. No corrective rerun was performed. This interpretation was added after the frozen report tables were generated.
+
+
+# Section C / Unseen holdout-40-v3
+
+Phase 3C compared the same model and reasoning-off setting across both arms. The VLM saw the page images and CSV headers only. The text-only arm received the PDF text, CSV and manifest. These are different synthetic cases from v1 and v2. The change in scores is descriptive and cannot by itself isolate the effect of the repair.
+
+| Split | System | Accuracy | Precision | Recall | F1 | Clean FPR | Abstain accuracy | Unscored | Exact localization | Exact abstention |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dev-12 | vlm_deterministic | 12/12 (100.0%) | 7/7 (100.0%) | 7/7 (100.0%) | 1.000 | 0/3 (0.0%) | 2/2 (100.0%) | 0 | 2/2 | 2/2 |
+| holdout-40-v3 | text_only_llm | 22/40 (55.0%) | 22/38 (57.9%) | 22/24 (91.7%) | 0.710 | 10/10 (100.0%) | 0/6 (0.0%) | 0 | n/a | n/a |
+| holdout-40-v3 | vlm_deterministic | 37/40 (92.5%) | 22/22 (100.0%) | 22/24 (91.7%) | 0.957 | 0/10 (0.0%) | 6/6 (100.0%) | 0 | 8/8 | 6/6 |
+
+
+| Category | System | Correct | Precision | Recall | F1 | PASS | DISCREPANCY | ABSTAIN | Unscored |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| clean | text_only_llm | 0/10 (0.0%) | 0/10 (0.0%) | n/a | 0.000 | 0 | 10 | 0 | 0 |
+| table | text_only_llm | 7/8 (87.5%) | 7/7 (100.0%) | 7/8 (87.5%) | 0.933 | 1 | 7 | 0 | 0 |
+| split | text_only_llm | 8/8 (100.0%) | 8/8 (100.0%) | 8/8 (100.0%) | 1.000 | 0 | 8 | 0 | 0 |
+| figure_mismatch_bug | text_only_llm | 7/8 (87.5%) | 7/7 (100.0%) | 7/8 (87.5%) | 0.933 | 1 | 7 | 0 | 0 |
+| insufficient | text_only_llm | 0/6 (0.0%) | 0/6 (0.0%) | n/a | 0.000 | 0 | 6 | 0 | 0 |
+| clean | vlm_deterministic | 9/10 (90.0%) | n/a | n/a | n/a | 9 | 0 | 1 | 0 |
+| table | vlm_deterministic | 6/8 (75.0%) | 6/6 (100.0%) | 6/8 (75.0%) | 0.857 | 0 | 6 | 2 | 0 |
+| split | vlm_deterministic | 8/8 (100.0%) | 8/8 (100.0%) | 8/8 (100.0%) | 1.000 | 0 | 8 | 0 | 0 |
+| figure_mismatch_bug | vlm_deterministic | 8/8 (100.0%) | 8/8 (100.0%) | 8/8 (100.0%) | 1.000 | 0 | 8 | 0 | 0 |
+| insufficient | vlm_deterministic | 6/6 (100.0%) | n/a | n/a | n/a | 0 | 0 | 6 | 0 |
+
+
+| Split | System | Mean s | p50 s | p95 s | Length | Invalid | Input | Output | USD |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dev-12 | vlm_deterministic | 2.165 | 2.209 | 2.683 | 0 | 0 | 39582 | 3736 | 0.01523700 |
+| holdout-40-v3 | text_only_llm | 1.060 | 0.950 | 1.618 | 0 | 0 | 119522 | 5679 | 0.04096770 |
+| holdout-40-v3 | vlm_deterministic | 2.345 | 2.267 | 3.266 | 0 | 0 | 120420 | 13945 | 0.04867650 |
+
+
+Dev USD 0.01523700. Holdout USD 0.08964420. Total USD 0.10488120. Unresolved reservations 0, held USD 0.00000000. Costs are pre-tax using response usage. Missing cache counts are billed at the full input rate in this estimate.
+
+The v2 V13 response stopped normally but contained only page 2 claims, omitting the page 1 count of 29 before parsing. A successful evidence abstention requires the planted page, field, operation, value, filter and cause, without other failing checks. Exact localization requires complete one-to-one recovery of the printed page, series, group field, group value and plotted numbers. Only the planted item may be flagged. Every other chart item must pass. The baseline has no structured mark-level output. Undefined ratios are n/a.
+
+## Errata verdict or localization failures
+
+| Case | Variant | Expected | Actual | Finding evidence |
+| --- | --- | --- | --- | --- |
+| C08 | cleanf1 | PASS | ABSTAIN | MACRO_F1  0.794 vs Unavailable Unmapped column: predicted; normalized_aggregate_filter={'cohort': 'Combined'} |
+| C12 | f1 | DISCREPANCY | ABSTAIN | MACRO_F1  0.814 vs Unavailable Unmapped column: predicted; normalized_aggregate_filter={'cohort': 'Combined'} |
+| C16 | f1b | DISCREPANCY | ABSTAIN | MACRO_F1  0.915 vs Unavailable Unmapped column: predicted; normalized_aggregate_filter={'cohort': 'Combined'} |
+
+
+Baseline verdict errors: C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C14, C29, C35, C36, C37, C38, C39, C40.
+
+## Integrity
+
+Freeze e6a07c062f2c0662b830fdf45c431899f30329d6 at 2026-12-28T01:29:18+05:30. First v3 reservation 2026-12-27T19:59:31.544276+00:00.
+
+Fixture SHA-256 before and after c16f9a9fa6fd932ecabf7c4c675949c2de5b5d393ce1a754df8baee948a7890b. Evaluator SHA-256 before and after 3c488235bd69059fee99e3a414a6d91f77490717d119e31a5a853d411c7be052.
+
+Receipts and reservations are in eval/phase3c. Run python scripts/report_phase3c.py to reproduce this report from local files without inference.

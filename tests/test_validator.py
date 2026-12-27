@@ -74,6 +74,51 @@ class Validator(unittest.TestCase):
             None,
             {},
             dict(self.splits, test="bad"),
-            dict(self.splits, val=["x", "x"]),
         ]:
             self.assertEqual(audit(claims(), self.rows, bad)["verdict"], "ABSTAIN")
+
+    def test_percent_precision(self):
+        for raw, reported, expected in [
+            ("0.842", "84.2%", "PASS"),
+            ("84.2%", 0.842, "PASS"),
+            ("0.844", 0.84, "PASS"),
+            ("0.846", 0.84, "DISCREPANCY"),
+            ("0.845", 0.84, "DISCREPANCY"),
+            ("0.844", "0.840", "DISCREPANCY"),
+        ]:
+            with self.subTest(raw=raw, reported=reported):
+                for row in self.rows:
+                    row["macro_f1"] = raw
+                self.assertEqual(self.verdict(mean_f1=reported), expected)
+
+    def test_normalized_duplicates(self):
+        for group in ("train", "val", "test"):
+            with self.subTest(group=group):
+                report = audit(
+                    claims(), self.rows, dict(self.splits, **{group: [101, " 101 "]})
+                )
+                self.assertIn(
+                    "SPLIT_DUPLICATE",
+                    [
+                        c["rule"]
+                        for c in report["cards"]
+                        if c["verdict"] == "DISCREPANCY"
+                    ],
+                )
+        self.splits.update(train=[101], val=[" 101 "], test=["101"])
+        result = audit(claims(), self.rows, self.splits)
+        card = next(c for c in result["cards"] if c["rule"] == "SPLIT_LEAKAGE")
+        self.assertEqual(card["verdict"], "DISCREPANCY")
+        for pair in ["train/val", "train/test", "val/test"]:
+            self.assertIn(pair + ": 1", card["evidence"]["detail"])
+
+    def test_missing_claims(self):
+        for cs in [[], None, [None]]:
+            self.assertEqual(audit(cs, self.rows, self.splits)["verdict"], "ABSTAIN")
+        for v in [None, "unreadable", "", float("nan")]:
+            self.assertEqual(self.verdict(mean_f1=v), "ABSTAIN")
+
+    def test_unmapped_column(self):
+        for row in self.rows:
+            row["other"] = row.pop("accuracy")
+        self.assertEqual(self.verdict(), "ABSTAIN")

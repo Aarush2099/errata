@@ -27,7 +27,12 @@ def render(path):
         if len(pdf) != 1:
             raise ValueError("Expected one page")
         buf = BytesIO()
-        pdf[0].render(scale=2).to_pil().save(buf, format="PNG")
+        page = pdf[0]
+        scale = min(150 / 72, 1600 / max(page.get_size()))
+        image = page.render(scale=scale).to_pil()
+        if max(image.size) > 1600:
+            raise ValueError
+        image.save(buf, format="PNG")
         return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
@@ -64,7 +69,7 @@ def request(body, key):
         raw = response.read()
         elapsed = perf_counter() - start
         if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status}")
+            raise StatusError(response.status)
         return json.loads(raw), elapsed
     finally:
         conn.close()
@@ -82,3 +87,35 @@ def parse(reply):
     if len({c["field"] for c in claims}) != len(claims):
         raise ValueError
     return claims
+
+
+class StatusError(Exception):
+    pass
+
+
+def check_chart():
+    from src.validator import ROOT
+
+    def inspect(case):
+        with pdfium.PdfDocument(ROOT / case / "paper.pdf") as doc:
+            page = doc[0]
+            text = page.get_textpage().get_text_bounded()
+            imgs = [
+                o for o in page.get_objects() if o.type == pdfium.raw.FPDF_PAGEOBJ_IMAGE
+            ]
+            if len(imgs) != 1:
+                raise ValueError("Expected one embedded chart")
+            return text, page.render(scale=1).to_pil().copy()
+
+    from PIL import ImageChops
+
+    text, chart = inspect("figure_mismatch_bug")
+    control, reference = inspect("clean_control")
+    bbox = ImageChops.difference(chart, reference).getbbox()
+    if (
+        "95" in text
+        or text != control
+        or not bbox
+        or not (56 <= bbox[0] < bbox[2] <= 556 and 402 <= bbox[1] < bbox[3] <= 665)
+    ):
+        raise ValueError("Case 4 separation failed")

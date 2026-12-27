@@ -14,7 +14,6 @@ class Runner(unittest.TestCase):
         with (
             tempfile.TemporaryDirectory() as folder,
             patch.object(runner, "BASE", Path(folder)),
-            patch.object(runner, "render", return_value="image"),
             patch.object(runner, "request") as request,
             patch.object(runner.os, "getenv", return_value="dummy"),
             patch("sys.argv", ["run_spike.py", "--live", "--verified-free-usd", "2"]),
@@ -49,7 +48,6 @@ class Runner(unittest.TestCase):
         with (
             tempfile.TemporaryDirectory() as folder,
             patch.object(runner, "BASE", Path(folder)),
-            patch.object(runner, "render", return_value="image"),
             patch.object(runner, "request", return_value=({}, 1)) as request,
             patch.object(runner.os, "getenv", return_value="dummy"),
             patch("sys.argv", ["run_spike.py", "--live", "--verified-free-usd", "2"]),
@@ -58,3 +56,39 @@ class Runner(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 runner.main()
             request.assert_called_once()
+
+    def test_reserve(self):
+        self.assertLess(runner.reserve(5), 1)
+        self.assertFalse(runner.allowed(runner.D("1.99"), 1, runner.D("2")))
+        self.assertTrue(runner.allowed(runner.D("0"), 5, runner.D("2")))
+
+    def test_chart_is_visual(self):
+        runner.check_chart()
+
+    def test_payload_and_rates(self):
+        body = json.loads(runner.payload("image"))
+        self.assertEqual(body["model"], "nvidia/Nemotron-3.5-Super-VL")
+        self.assertEqual(body["temperature"], 0)
+        self.assertEqual(body["max_tokens"], 4096)
+        text, image = body["messages"][0]["content"]
+        self.assertEqual(text["text"], runner.PROMPT)
+        self.assertEqual(image["image_url"]["url"], "data:image/png;base64,image")
+        self.assertEqual(runner.cost(1000, 100, 500), runner.D("0.000270"))
+
+    def test_sanitized_failure(self):
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.object(runner, "BASE", Path(folder)),
+            patch.object(
+                runner, "request", side_effect=RuntimeError("HTTP sensitive-marker")
+            ) as send,
+            patch.object(runner.os, "getenv", return_value="dummy"),
+            patch("sys.argv", ["run_spike.py", "--live", "--verified-free-usd", "2"]),
+            redirect_stdout(io.StringIO()) as output,
+        ):
+            with self.assertRaises(SystemExit) as error:
+                runner.main()
+            self.assertNotIn(
+                "sensitive-marker", str(error.exception) + output.getvalue()
+            )
+            send.assert_called_once()

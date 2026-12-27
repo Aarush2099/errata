@@ -116,7 +116,15 @@
           "const": "external"
         },
         "value": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?%?$"
+            }
+          ]
         }
       },
       "required": [
@@ -140,7 +148,15 @@
           "const": "mean_f1"
         },
         "value": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?%?$"
+            }
+          ]
         }
       },
       "required": [
@@ -188,7 +204,15 @@
           "const": "proposed"
         },
         "value": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?%?$"
+            }
+          ]
         }
       },
       "required": [
@@ -212,7 +236,15 @@
           "const": "baseline"
         },
         "value": {
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?%?$"
+            }
+          ]
         }
       },
       "required": [

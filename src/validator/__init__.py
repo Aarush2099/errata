@@ -1,3 +1,5 @@
+from collections import Counter
+from jsonschema import ValidationError
 import csv
 import json
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
@@ -22,20 +24,34 @@ def read_data(folder):
     return rows, manifest
 
 
-def groups(manifest):
+def normalized(manifest):
     result = {}
-    for key in ("train", "val", "test"):
-        ids = manifest[key]
+    for name in ("train", "val", "test"):
+        ids = manifest[name]
         if (
             not isinstance(ids, list)
             or not ids
-            or not all(isinstance(i, str) and i.strip() == i and i for i in ids)
+            or any(type(x) not in (str, int) or not str(x).strip() for x in ids)
         ):
             raise ValueError
-        result[key] = set(ids)
-        if len(result[key]) != len(ids):
-            raise ValueError
+        result[name] = Counter(str(i).strip() for i in ids)
     return result
+
+
+def groups(manifest):
+    return {k: set(v) for k, v in normalized(manifest).items()}
+
+
+def score(value):
+    text = str(value).strip()
+    number = Decimal(text.removesuffix("%"))
+    if not number.is_finite() or not 0 <= number <= 100:
+        raise ValueError
+    factor = 100 if number <= 1 and not text.endswith("%") else 1
+    places = -number.as_tuple().exponent
+    if places == 0:
+        places = 2  # fixture integer scores are typeset with two decimals
+    return number * factor, Decimal(1).scaleb(-places) * factor
 
 
 def compute(field, rows, manifest):
@@ -67,17 +83,32 @@ def compute(field, rows, manifest):
     if field == "runs":
         return len(rows), "distinct seeds"
     column = {"mean_f1": "macro_f1", "proposed": "accuracy"}.get(field, field)
-    values = [Decimal(r[column]) for r in rows]
+    values = [score(r[column])[0] for r in rows]
     if not all(v.is_finite() and 0 <= v <= 100 for v in values):
         raise ValueError
-    avg = (sum(values) / len(values)).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+    avg = sum(values) / len(values)
     return avg, f"{column}: {sum(values)} / {len(values)}"
 
 
 def audit(claims, rows, manifest):
     cards = []
-    for claim in claims:
-        check("ExtractedClaim", claim)
+    for claim in claims or [None]:
+        try:
+            check("ExtractedClaim", claim)
+        except (ValidationError, ValueError, TypeError):
+            cards.append(
+                {
+                    "claim": None,
+                    "verdict": "ABSTAIN",
+                    "rule": "UNREADABLE_CLAIM",
+                    "severity": "warning",
+                    "evidence": {
+                        "source": "paper.pdf",
+                        "detail": "Empty or unreadable extraction",
+                    },
+                }
+            )
+            continue
         field = claim["field"]
         rule = {
             "disjoint": "SPLIT_LEAKAGE",
@@ -94,7 +125,10 @@ def audit(claims, rows, manifest):
             actual, detail = compute(field, rows, manifest)
             value = claim["value"]
             if isinstance(actual, Decimal):
-                value = Decimal(str(value))
+                value, unit = score(value)
+                actual = (actual / unit).quantize(
+                    Decimal(1), rounding=ROUND_HALF_UP
+                ) * unit
             if field == "seeds":
                 value = sorted(value)
             verdict = "PASS" if actual == value else "DISCREPANCY"
@@ -115,6 +149,27 @@ def audit(claims, rows, manifest):
                 "evidence": {"source": source, "detail": detail},
             }
         )
+    try:
+        for group, counts in normalized(manifest).items():
+            dup = {k: v for k, v in counts.items() if v > 1}
+            if dup:
+                cards.append(
+                    {
+                        "claim": next(
+                            (c["claim"] for c in cards if c["rule"] == "SPLIT_LEAKAGE"),
+                            None,
+                        ),
+                        "rule": "SPLIT_DUPLICATE",
+                        "severity": "error",
+                        "verdict": "DISCREPANCY",
+                        "evidence": {
+                            "source": "splits.json",
+                            "detail": f"{group}: {dup}",
+                        },
+                    }
+                )
+    except (KeyError, ValueError, TypeError):
+        pass
     verdict = max(
         (c["verdict"] for c in cards), key=["PASS", "ABSTAIN", "DISCREPANCY"].index
     )

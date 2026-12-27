@@ -18,227 +18,266 @@
         "additionalProperties": false,
         "properties": {
           "claim": {
-            "oneOf": [
+            "anyOf": [
               {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "page": {
-                    "const": 1
-                  },
-                  "region": {
-                    "const": "Methods"
-                  },
-                  "field": {
-                    "const": "n_test"
-                  },
-                  "value": {
-                    "type": "integer"
-                  }
-                },
-                "required": [
-                  "page",
-                  "region",
-                  "field",
-                  "value"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "page": {
-                    "const": 1
-                  },
-                  "region": {
-                    "const": "Methods"
-                  },
-                  "field": {
-                    "const": "seeds"
-                  },
-                  "value": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "page": {
+                        "const": 1
+                      },
+                      "region": {
+                        "const": "Methods"
+                      },
+                      "field": {
+                        "const": "n_test"
+                      },
+                      "value": {
+                        "type": "integer"
+                      }
                     },
-                    "minItems": 1
+                    "required": [
+                      "page",
+                      "region",
+                      "field",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "page": {
+                        "const": 1
+                      },
+                      "region": {
+                        "const": "Methods"
+                      },
+                      "field": {
+                        "const": "seeds"
+                      },
+                      "value": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        },
+                        "minItems": 1
+                      }
+                    },
+                    "required": [
+                      "page",
+                      "region",
+                      "field",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "page": {
+                        "const": 1
+                      },
+                      "region": {
+                        "const": "Methods"
+                      },
+                      "field": {
+                        "const": "disjoint"
+                      },
+                      "value": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "page",
+                      "region",
+                      "field",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "page": {
+                        "const": 1
+                      },
+                      "region": {
+                        "const": "Methods"
+                      },
+                      "field": {
+                        "const": "evaluation"
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "page",
+                      "region",
+                      "field",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "page": {
+                        "const": 1
+                      },
+                      "region": {
+                        "const": "Methods"
+                      },
+                      "field": {
+                        "const": "external"
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[0-9]+(\\.[0-9]+)?%?$"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "page",
+                      "region",
+                      "field",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "page": {
+                        "const": 1
+                      },
+                      "region": {
+                        "const": "Table 1"
+                      },
+                      "field": {
+                        "const": "mean_f1"
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[0-9]+(\\.[0-9]+)?%?$"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "page",
+                      "region",
+                      "field",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "page": {
+                        "const": 1
+                      },
+                      "region": {
+                        "const": "Table 1"
+                      },
+                      "field": {
+                        "const": "runs"
+                      },
+                      "value": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "page",
+                      "region",
+                      "field",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "page": {
+                        "const": 1
+                      },
+                      "region": {
+                        "const": "Figure 1"
+                      },
+                      "field": {
+                        "const": "proposed"
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[0-9]+(\\.[0-9]+)?%?$"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "page",
+                      "region",
+                      "field",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "page": {
+                        "const": 1
+                      },
+                      "region": {
+                        "const": "Figure 1"
+                      },
+                      "field": {
+                        "const": "baseline"
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[0-9]+(\\.[0-9]+)?%?$"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "page",
+                      "region",
+                      "field",
+                      "value"
+                    ]
                   }
-                },
-                "required": [
-                  "page",
-                  "region",
-                  "field",
-                  "value"
                 ]
               },
               {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "page": {
-                    "const": 1
-                  },
-                  "region": {
-                    "const": "Methods"
-                  },
-                  "field": {
-                    "const": "disjoint"
-                  },
-                  "value": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "page",
-                  "region",
-                  "field",
-                  "value"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "page": {
-                    "const": 1
-                  },
-                  "region": {
-                    "const": "Methods"
-                  },
-                  "field": {
-                    "const": "evaluation"
-                  },
-                  "value": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "required": [
-                  "page",
-                  "region",
-                  "field",
-                  "value"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "page": {
-                    "const": 1
-                  },
-                  "region": {
-                    "const": "Methods"
-                  },
-                  "field": {
-                    "const": "external"
-                  },
-                  "value": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "page",
-                  "region",
-                  "field",
-                  "value"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "page": {
-                    "const": 1
-                  },
-                  "region": {
-                    "const": "Table 1"
-                  },
-                  "field": {
-                    "const": "mean_f1"
-                  },
-                  "value": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "page",
-                  "region",
-                  "field",
-                  "value"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "page": {
-                    "const": 1
-                  },
-                  "region": {
-                    "const": "Table 1"
-                  },
-                  "field": {
-                    "const": "runs"
-                  },
-                  "value": {
-                    "type": "integer"
-                  }
-                },
-                "required": [
-                  "page",
-                  "region",
-                  "field",
-                  "value"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "page": {
-                    "const": 1
-                  },
-                  "region": {
-                    "const": "Figure 1"
-                  },
-                  "field": {
-                    "const": "proposed"
-                  },
-                  "value": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "page",
-                  "region",
-                  "field",
-                  "value"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "page": {
-                    "const": 1
-                  },
-                  "region": {
-                    "const": "Figure 1"
-                  },
-                  "field": {
-                    "const": "baseline"
-                  },
-                  "value": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "page",
-                  "region",
-                  "field",
-                  "value"
-                ]
+                "type": "null"
               }
             ]
           },

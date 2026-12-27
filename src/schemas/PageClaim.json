@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_type": {
+      "enum": [
+        "table",
+        "figure",
+        "text"
+      ]
+    },
+    "bbox": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        }
+      ]
+    },
+    "label": {
+      "type": "string"
+    },
+    "reported_value": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "reported_raw": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "metric": {
+      "enum": [
+        "n",
+        "mean",
+        "std",
+        "accuracy",
+        "macro_f1",
+        "proportion",
+        "ratio"
+      ]
+    },
+    "column": {
+      "type": "string"
+    },
+    "prediction": {
+      "type": "string"
+    },
+    "positive": {
+      "type": "string"
+    },
+    "denominator": {
+      "type": "integer"
+    },
+    "filter": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "page",
+    "source_type",
+    "label",
+    "reported_value",
+    "reported_raw",
+    "unit",
+    "metric",
+    "column"
+  ]
+}

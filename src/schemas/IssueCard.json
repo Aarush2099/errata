@@ -1,0 +1,95 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "card_id": {
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "DISCREPANCY",
+        "ABSTAIN",
+        "PASS"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFO"
+      ]
+    },
+    "rule_id": {
+      "type": "string"
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_type": {
+      "enum": [
+        "table",
+        "figure",
+        "text"
+      ]
+    },
+    "bbox": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        }
+      ]
+    },
+    "extracted_claim": {
+      "type": "string"
+    },
+    "expected_from_data": {
+      "type": "string"
+    },
+    "raw_evidence": {
+      "type": "string"
+    },
+    "reproduce_hint": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tab": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "card_id",
+    "verdict",
+    "severity",
+    "rule_id",
+    "page",
+    "source_type",
+    "bbox",
+    "extracted_claim",
+    "expected_from_data",
+    "raw_evidence",
+    "reproduce_hint",
+    "label",
+    "columns",
+    "tab"
+  ]
+}

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: errata-audit
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/samples
+    autoDeployTrigger: off
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: MAX_LIVE_PAGES
+        value: "4"
+      - key: ERRATA_MAX_SERVER_SPEND_USD
+        value: "0"

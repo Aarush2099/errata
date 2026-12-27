@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Errata · Audit desk</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%20stroke%3D%22%2318181B%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M2%2013V4h9m22%200h9v9M2%2031v9h9m22%200h9v-9%22%2F%3E%3Cpath%20d%3D%22M10%2012h24v17H10zM10%2020h24M22%2012v17%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M15%2039l7-12%207%2012%22%20stroke%3D%22%23DC2626%22%20stroke-width%3D%223.5%22%2F%3E%3C%2Fsvg%3E"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/desk.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 44 44"
+          fill="none"
+          stroke="#18181B"
+          stroke-width="2"
+        >
+          <path d="M2 13V4h9m22 0h9v9M2 31v9h9m22 0h9v-9" />
+          <path d="M10 12h24v17H10zM10 20h24M22 12v17" stroke-width="1.4" />
+          <path d="M15 39l7-12 7 12" stroke="#DC2626" stroke-width="3.5" />
+        </svg>
+        <h1>Errata</h1>
+      </div>
+      <div class="tag">
+        Every table, figure, and split<br />checked against the raw data.
+      </div>
+      <div class="actions">
+        <label class="bundle"
+          >Sample bundle<select id="sample" aria-label="Sample bundle"></select
+        ></label>
+        <button id="live" class="dark">↑ &nbsp; Live upload audit</button>
+        <div class="export">
+          <button id="md">↓ .md</button><button id="json">↓ .json</button>
+        </div>
+      </div>
+    </header>
+    <section class="strip">
+      <div><b id="mode"></b> <span id="model"></span></div>
+      <span id="receipt"></span>
+    </section>
+    <main>
+      <section class="pane">
+        <div class="title">
+          <h2>Source material</h2>
+          <div id="pager">
+            <button id="prev" aria-label="Previous page">‹</button
+            ><span id="page"></span
+            ><button id="next" aria-label="Next page">›</button>
+          </div>
+        </div>
+        <nav id="tabs">
+          <button data-id="paper">Paper page</button
+          ><button data-id="csv">Raw CSV</button
+          ><button data-id="splits">Split manifest</button
+          ><button id="zoom">Zoom in</button>
+        </nav>
+        <div id="source"></div>
+      </section>
+      <section class="pane">
+        <div class="title">
+          <h2>Audit findings</h2>
+          <button id="verify">↻ &nbsp; Reverify</button>
+        </div>
+        <nav id="filters"></nav>
+        <div id="cards"></div>
+      </section>
+    </main>
+    <footer>
+      <span id="status" role="status">Loading verified receipts…</span
+      ><span>ERRATA &nbsp; / &nbsp; RESEARCH AUDIT DESK</span>
+    </footer>
+    <dialog id="drawer">
+      <button id="close" aria-label="Close">×</button>
+      <h2>Live upload audit</h2>
+      <p>
+        Use public or synthetic material only. On submission, this server sends
+        rendered pages directly to Nebius Token Factory. CSV and split data stay
+        on this server for validation in memory.
+      </p>
+      <form id="upload" autocomplete="off">
+        <label
+          >Paper · PDF up to 5 MB, 4 pages<input
+            type="file"
+            name="paper.pdf"
+            accept=".pdf"
+            required
+        /></label>
+        <label
+          >Raw observations · CSV up to 2 MB<input
+            type="file"
+            name="data.csv"
+            accept=".csv"
+            required
+        /></label>
+        <label
+          >Split manifest · JSON up to 2 MB<input
+            type="file"
+            name="splits.json"
+            accept=".json"
+            required
+        /></label>
+        <label
+          ><input type="checkbox" id="own" /> Use my Nebius key for this
+          request</label
+        >
+        <input
+          type="password"
+          hidden
+          autocomplete="off"
+          id="secret"
+          placeholder="Session key"
+          aria-label="Session key"
+        />
+        <p>
+          Live requests consume credits. Public deployments require your own
+          key. The desk clears it after submission or closing.
+        </p>
+        <p id="error" role="alert"></p>
+        <button class="dark" id="submit">Send pages to Nebius and audit</button>
+      </form>
+    </dialog>
+  </body>
+</html>

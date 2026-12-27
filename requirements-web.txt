@@ -1,0 +1,7 @@
+fastapi==0.169.0
+uvicorn==0.58.0
+python-multipart==0.0.37
+pypdfium2==5.16.1
+pillow==13.0.0
+jsonschema==4.26.0
+python-dotenv==1.2.5

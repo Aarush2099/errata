@@ -1,0 +1,36 @@
+{
+  "gap": null,
+  "title": "Photon stability across optical cohorts",
+  "seed": 564022,
+  "category": "split",
+  "kind": "val",
+  "verdict": "DISCREPANCY",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "77",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "0.857",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "signal"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

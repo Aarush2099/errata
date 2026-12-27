@@ -1,0 +1,77 @@
+{
+  "gap": null,
+  "title": "Microscope stability across optical cohorts",
+  "seed": 565921,
+  "category": "figure_mismatch_bug",
+  "kind": "line",
+  "verdict": "DISCREPANCY",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "80",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "0.681",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "signal"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "71.7%",
+      "group_by": "cohort",
+      "group": "P",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean signal by cohort (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "69.5%",
+      "group_by": "cohort",
+      "group": "Q",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean signal by cohort (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "68.4%",
+      "group_by": "cohort",
+      "group": "R",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean signal by cohort (%)"
+    }
+  ],
+  "bad": "71.7",
+  "planted": [
+    1,
+    "signal",
+    "cohort",
+    "P"
+  ]
+}

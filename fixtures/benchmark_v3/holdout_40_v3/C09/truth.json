@@ -1,0 +1,36 @@
+{
+  "gap": null,
+  "title": "Polarizer stability across optical cohorts",
+  "seed": 561701,
+  "category": "clean",
+  "kind": "cleanstd",
+  "verdict": "PASS",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "104",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "std",
+      "column": "signal",
+      "reported_raw": "0.055",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "signal"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

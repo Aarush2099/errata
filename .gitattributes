@@ -1,3 +1,4 @@
 *.pdf binary
 fixtures/benchmark_52/** -text
 fixtures/benchmark_v2/** -text
+fixtures/benchmark_v3/** -text

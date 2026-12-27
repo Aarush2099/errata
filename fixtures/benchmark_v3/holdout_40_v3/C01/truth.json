@@ -1,0 +1,72 @@
+{
+  "gap": null,
+  "title": "Aperture stability across optical cohorts",
+  "seed": 560013,
+  "category": "clean",
+  "kind": "axis",
+  "verdict": "PASS",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "40",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "72.8%",
+      "group_by": "",
+      "group": "",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "signal"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "72.4%",
+      "group_by": "cohort",
+      "group": "P",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean signal by cohort (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "73.1%",
+      "group_by": "cohort",
+      "group": "Q",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean signal by cohort (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "72.9%",
+      "group_by": "cohort",
+      "group": "R",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean signal by cohort (%)"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

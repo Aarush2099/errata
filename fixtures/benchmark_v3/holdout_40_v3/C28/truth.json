@@ -1,0 +1,113 @@
+{
+  "gap": null,
+  "title": "Shutter stability across optical cohorts",
+  "seed": 565710,
+  "category": "figure_mismatch_bug",
+  "kind": "grouped",
+  "verdict": "DISCREPANCY",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "49",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "0.681",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "signal"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "67.3%",
+      "group_by": "cohort",
+      "group": "P",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean signal by cohort (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "67.7%",
+      "group_by": "cohort",
+      "group": "Q",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean signal by cohort (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "74.5%",
+      "group_by": "cohort",
+      "group": "R",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean signal by cohort (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "standard",
+      "reported_raw": "59.0%",
+      "group_by": "cohort",
+      "group": "P",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean standard by cohort (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "standard",
+      "reported_raw": "58.6%",
+      "group_by": "cohort",
+      "group": "Q",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean standard by cohort (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "standard",
+      "reported_raw": "60.8%",
+      "group_by": "cohort",
+      "group": "R",
+      "unit": "percent",
+      "prediction": "output",
+      "label": "Mean standard by cohort (%)"
+    }
+  ],
+  "bad": "74.5",
+  "planted": [
+    1,
+    "signal",
+    "cohort",
+    "R"
+  ]
+}

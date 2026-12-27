@@ -1,0 +1,36 @@
+{
+  "gap": "unmapped_column",
+  "title": "Alignment stability across optical cohorts",
+  "seed": 568242,
+  "category": "insufficient",
+  "kind": "external",
+  "verdict": "ABSTAIN",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "53",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 2,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "auxiliary",
+      "reported_raw": "0.048",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "auxiliary"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

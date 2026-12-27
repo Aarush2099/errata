@@ -1,0 +1,36 @@
+{
+  "gap": null,
+  "title": "Coating stability across optical cohorts",
+  "seed": 563178,
+  "category": "table",
+  "kind": "f1b",
+  "verdict": "DISCREPANCY",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "45",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "macro_f1",
+      "column": "target",
+      "reported_raw": "0.915",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "target"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

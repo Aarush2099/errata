@@ -1,0 +1,36 @@
+{
+  "gap": null,
+  "title": "Mirror stability across optical cohorts",
+  "seed": 561912,
+  "category": "clean",
+  "kind": "cleanmean",
+  "verdict": "PASS",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "43",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 2,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "0.744",
+      "group_by": "cohort",
+      "group": "Q",
+      "unit": "number",
+      "prediction": "output",
+      "label": "signal"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

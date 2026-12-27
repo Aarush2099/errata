@@ -1,0 +1,36 @@
+{
+  "gap": "non_numeric_or_nan",
+  "title": "Spectral-line stability across optical cohorts",
+  "seed": 567820,
+  "category": "insufficient",
+  "kind": "dash",
+  "verdict": "ABSTAIN",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "83",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "0.66",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "signal"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

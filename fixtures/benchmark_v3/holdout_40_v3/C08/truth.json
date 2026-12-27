@@ -1,0 +1,36 @@
+{
+  "gap": null,
+  "title": "Interferometer stability across optical cohorts",
+  "seed": 561490,
+  "category": "clean",
+  "kind": "cleanf1",
+  "verdict": "PASS",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "73",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "macro_f1",
+      "column": "target",
+      "reported_raw": "0.794",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "target"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

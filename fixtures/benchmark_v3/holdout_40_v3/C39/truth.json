@@ -1,0 +1,36 @@
+{
+  "gap": "empty_subgroup_filter",
+  "title": "Illumination stability across optical cohorts",
+  "seed": 568031,
+  "category": "insufficient",
+  "kind": "empty",
+  "verdict": "ABSTAIN",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "trial_id",
+      "reported_raw": "114",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "output",
+      "label": "trial_id"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "signal",
+      "reported_raw": "0.71",
+      "group_by": "cohort",
+      "group": "External",
+      "unit": "number",
+      "prediction": "output",
+      "label": "signal"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

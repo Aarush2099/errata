@@ -51,10 +51,10 @@ def localized(r, t):
     return True
 
 
-def gate(state):
+def gate(state, prefix="b2_"):
     hits = fp = exact = 0
     for folder in sorted(DEV.iterdir()):
-        r = state.get(folder.name + "_vlm_deterministic", {})
+        r = state.get(prefix + folder.name + "_vlm_deterministic", {})
         t = truth(folder)
         hits += r.get("verdict") == t["verdict"]
         fp += t["verdict"] == "PASS" and r.get("verdict") == "DISCREPANCY"

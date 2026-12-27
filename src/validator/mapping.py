@@ -35,6 +35,16 @@ def resolve(c, headers):
         group = strip(c.get("label", ""))[1]
     if raw.strip().casefold() in [h.casefold() for h in headers]:
         col = raw
+    if (
+        c.get("source_type") == "figure"
+        and c.get("group_by")
+        and col.casefold() == c["group_by"].casefold()
+    ):
+        caption = re.sub(r"^.*?\bmean\s+", "Mean ", c.get("label", ""), flags=re.I)
+        series, by = strip(caption)
+        if not by or exact(by) != exact(col) or exact(series) == exact(col):
+            raise ValueError("Unresolved series")
+        col = series
     col = exact(col)
     m = c["metric"].lower().strip()
     if m == "count":

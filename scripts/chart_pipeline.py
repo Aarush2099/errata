@@ -15,7 +15,7 @@ from src.extractor.grounded import instructions
 from src.validator.desk import evaluate, integrity, read_csv
 from src.validator.mapping import resolve
 
-PROMPT = """Transcribe all rows of every study table plus every labeled point or bar in every chart. Output JSON object with key claims containing an array. Each claim has page (1-based image number), source_type (table or figure), column, metric, group_by, group, axis, unit and reported_raw (exact printed numeric string). For a sample count use its specified ID column and metric count. For a table value scoped to one category include the grouping column and category. For classification use ground truth column and add prediction header in prediction. Scope All has empty group and group_by. Each grouped chart requires every series at every category. No axis ticks or prose. Omit no reported rows."""
+PROMPT = """Transcribe all rows of every study table plus every labeled point or bar in every chart. Output JSON object with key claims containing an array. Each claim has page (1-based image number), source_type (table or figure), label (copy the full chart caption before extracting its data), column (the measured series, never the grouping variable), metric, group_by, group, axis, unit and reported_raw (exact printed numeric string). For a sample count use its specified ID column and metric count. For a table value scoped to one category include the grouping column and category. For classification use ground truth column and add prediction header in prediction. Scope All has empty group and group_by. Each grouped chart requires every series at every category. No axis ticks or prose. Omit no reported rows."""
 
 
 def make_body(folder, system):
@@ -65,6 +65,7 @@ def verify(folder, claims):
         for field in ("group", "group_by", "axis"):
             spec[field] = str(spec.get(field) or "")
         spec.setdefault("prediction", "predicted")
+        spec["csv_unit"] = manifest.get("units", {}).get(spec["column"])
         result = evaluate(spec, rows)
         if c["source_type"] == "figure":
             try:

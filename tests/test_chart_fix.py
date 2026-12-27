@@ -187,3 +187,20 @@ class ChartFix(unittest.TestCase):
         self.assertNotIn("truth", prompt.replace("ground truth", ""))
         self.assertFalse(body["chat_template_kwargs"]["enable_thinking"])
         self.assertFalse(permitted({"x": {"split": "dev-12"}}, "dev-12", RESERVE))
+
+    def test_group_is_not_series(self):
+        rows = [{"zone": "East", "confidence": "0.834"}]
+        self.assertEqual(
+            evaluate(bar(column="zone", metric="mean"), rows)["verdict"], "PASS"
+        )
+        for label in (
+            "Mean (%)",
+            "Mean external by zone (%)",
+            "Mean confidence and reference by zone (%)",
+        ):
+            self.assertEqual(
+                evaluate(bar(column="zone", metric="mean", label=label), rows)[
+                    "verdict"
+                ],
+                "ABSTAIN",
+            )

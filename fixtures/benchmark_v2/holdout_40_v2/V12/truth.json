@@ -1,0 +1,35 @@
+{
+  "title": "Generator response at variable loads",
+  "seed": 874508,
+  "category": "table",
+  "kind": "f1",
+  "verdict": "DISCREPANCY",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "sample",
+      "reported_raw": "98",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "sample"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "macro_f1",
+      "column": "observed",
+      "reported_raw": "0.802",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "observed"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

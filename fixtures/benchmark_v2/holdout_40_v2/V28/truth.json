@@ -1,0 +1,112 @@
+{
+  "title": "Transducer response at variable loads",
+  "seed": 876700,
+  "category": "figure_mismatch_bug",
+  "kind": "grouped",
+  "verdict": "DISCREPANCY",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "sample",
+      "reported_raw": "90",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "sample"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "0.741",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "yieldrate"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "74.6%",
+      "group_by": "load",
+      "group": "K",
+      "unit": "percent",
+      "prediction": "estimated",
+      "label": "Mean yieldrate by load (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "73.8%",
+      "group_by": "load",
+      "group": "L",
+      "unit": "percent",
+      "prediction": "estimated",
+      "label": "Mean yieldrate by load (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "73.7%",
+      "group_by": "load",
+      "group": "M",
+      "unit": "percent",
+      "prediction": "estimated",
+      "label": "Mean yieldrate by load (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "control",
+      "reported_raw": "60.7%",
+      "group_by": "load",
+      "group": "K",
+      "unit": "percent",
+      "prediction": "estimated",
+      "label": "Mean control by load (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "control",
+      "reported_raw": "65.0%",
+      "group_by": "load",
+      "group": "L",
+      "unit": "percent",
+      "prediction": "estimated",
+      "label": "Mean control by load (%)"
+    },
+    {
+      "page": 1,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "control",
+      "reported_raw": "61.8%",
+      "group_by": "load",
+      "group": "M",
+      "unit": "percent",
+      "prediction": "estimated",
+      "label": "Mean control by load (%)"
+    }
+  ],
+  "bad": "65.0",
+  "planted": [
+    1,
+    "control",
+    "load",
+    "L"
+  ]
+}

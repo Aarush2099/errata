@@ -1,0 +1,35 @@
+{
+  "title": "Circuit-breaker response at variable loads",
+  "seed": 877933,
+  "category": "insufficient",
+  "kind": "na",
+  "verdict": "ABSTAIN",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "sample",
+      "reported_raw": "109",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "sample"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "0.79",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "yieldrate"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

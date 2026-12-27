@@ -1,0 +1,35 @@
+{
+  "title": "Storage response at variable loads",
+  "seed": 878207,
+  "category": "insufficient",
+  "kind": "empty",
+  "verdict": "ABSTAIN",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "sample",
+      "reported_raw": "61",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "sample"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "0.71",
+      "group_by": "load",
+      "group": "N",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "yieldrate"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

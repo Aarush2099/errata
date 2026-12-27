@@ -1,0 +1,35 @@
+{
+  "title": "Microgrid response at variable loads",
+  "seed": 874919,
+  "category": "table",
+  "kind": "mean2",
+  "verdict": "DISCREPANCY",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "sample",
+      "reported_raw": "73",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "sample"
+    },
+    {
+      "page": 2,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "0.700",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "yieldrate"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

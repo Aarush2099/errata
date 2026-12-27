@@ -1,0 +1,35 @@
+{
+  "title": "Actuator response at variable loads",
+  "seed": 875878,
+  "category": "split",
+  "kind": "duplicate",
+  "verdict": "DISCREPANCY",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "sample",
+      "reported_raw": "46",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "sample"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "0.837",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "yieldrate"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

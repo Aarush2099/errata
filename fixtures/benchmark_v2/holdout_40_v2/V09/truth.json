@@ -1,0 +1,35 @@
+{
+  "title": "Charger response at variable loads",
+  "seed": 874097,
+  "category": "clean",
+  "kind": "cleanstd",
+  "verdict": "PASS",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "sample",
+      "reported_raw": "29",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "sample"
+    },
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "std",
+      "column": "yieldrate",
+      "reported_raw": "0.061",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "yieldrate"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

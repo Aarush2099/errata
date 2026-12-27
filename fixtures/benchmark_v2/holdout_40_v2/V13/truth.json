@@ -1,0 +1,71 @@
+{
+  "title": "Converter response at variable loads",
+  "seed": 874645,
+  "category": "table",
+  "kind": "count",
+  "verdict": "DISCREPANCY",
+  "claims": [
+    {
+      "page": 1,
+      "source_type": "table",
+      "metric": "count",
+      "column": "sample",
+      "reported_raw": "29",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "sample"
+    },
+    {
+      "page": 2,
+      "source_type": "table",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "0.768",
+      "group_by": "",
+      "group": "",
+      "unit": "number",
+      "prediction": "estimated",
+      "label": "yieldrate"
+    },
+    {
+      "page": 2,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "76.9%",
+      "group_by": "load",
+      "group": "K",
+      "unit": "percent",
+      "prediction": "estimated",
+      "label": "Mean yieldrate by load (%)"
+    },
+    {
+      "page": 2,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "76.0%",
+      "group_by": "load",
+      "group": "L",
+      "unit": "percent",
+      "prediction": "estimated",
+      "label": "Mean yieldrate by load (%)"
+    },
+    {
+      "page": 2,
+      "source_type": "figure",
+      "metric": "mean",
+      "column": "yieldrate",
+      "reported_raw": "77.5%",
+      "group_by": "load",
+      "group": "M",
+      "unit": "percent",
+      "prediction": "estimated",
+      "label": "Mean yieldrate by load (%)"
+    }
+  ],
+  "bad": null,
+  "planted": null
+}

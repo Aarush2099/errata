@@ -44,6 +44,7 @@ def make_body(folder, system):
         dict(
             model=MODEL,
             temperature=0,
+            chat_template_kwargs={"enable_thinking": False},
             max_tokens=CAP,
             response_format=dict(type="json_object"),
             messages=[dict(role="user", content=content)],

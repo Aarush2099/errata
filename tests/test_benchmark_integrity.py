@@ -111,3 +111,13 @@ class Benchmark(unittest.TestCase):
             )
             self.assertTrue(runner.permitted(runner.history(), "dev-12", D(".75")))
             self.assertEqual(len(runner.history()), 1)
+
+    def test_length_regression_equal_budgets(self):
+        from scripts.run_benchmark import prefix
+
+        for system in SYSTEMS:
+            req = json.loads(make_body(ROOT / "dev-12/D03", system))
+            self.assertEqual(req["max_tokens"], 12288)
+            self.assertIs(req["chat_template_kwargs"]["enable_thinking"], False)
+        self.assertEqual(prefix("dev-12"), "cal2_")
+        self.assertEqual(prefix("holdout-40"), "")

@@ -89,9 +89,13 @@ def permitted(state, split, cap):
     )
 
 
+def prefix(split):
+    return "cal2_" if split == "dev-12" else ""
+
+
 def execute(job):
     folder, system, body = job
-    uid = folder.name + "_" + system
+    uid = prefix(split) + folder.name + "_" + system
     with lock:
         if uid in state or stop.is_set():
             return
@@ -110,7 +114,7 @@ def execute(job):
             start=utc(),
             commit=head,
         )
-        first = OUT / (split + "_first_call.json")
+        first = OUT / (prefix(split) + split + "_first_call.json")
         if not first.exists():
             with first.open("x") as f:
                 json.dump(
@@ -191,7 +195,7 @@ def execute(job):
         )
     row.update(end=utc())
     with lock:
-        append(OUT / (split + "_" + system + ".jsonl"), row)
+        append(OUT / (prefix(split) + split + "_" + system + ".jsonl"), row)
         state[uid] = row
         print(
             uid,
@@ -221,8 +225,16 @@ def main():
     msvcrt.locking(mutex.fileno(), msvcrt.LK_NBLCK, 1)
     head = git("rev-parse", "HEAD")
     state = history()
-    if not args.resume and any(r["split"] == split for r in state.values()):
+    if not args.resume and any(
+        r["split"] == split and uid.startswith(prefix(split))
+        for uid, r in state.items()
+    ):
         raise SystemExit("Use --resume")
+    if split == "dev-12" and (
+        (OUT / "holdout-40_first_call.json").exists()
+        or not any(r["status"] == "truncated" for r in state.values())
+    ):
+        raise SystemExit("Calibration rerun unavailable")
     if split == "holdout-40":
         if not MANIFEST.exists() or MANIFEST.read_bytes() != manifest().encode():
             raise SystemExit("Manifest mismatch")
@@ -241,15 +253,15 @@ def main():
             raise SystemExit("Uncommitted inputs")
         if (
             sum(
-                r["split"] == "dev-12" and r["status"] == "scored"
-                for r in state.values()
+                uid.startswith("cal2_") and r["status"] == "scored"
+                for uid, r in state.items()
             )
             != 24
         ):
             raise SystemExit("Calibration incomplete")
     codehash = sha(code().encode())
     fixturehash = sha(manifest().encode())
-    first = OUT / (split + "_first_call.json")
+    first = OUT / (prefix(split) + split + "_first_call.json")
     if first.exists():
         record = json.loads(first.read_text())
         if record["code_hash"] != codehash or record["fixture_hash"] != fixturehash:
@@ -265,7 +277,7 @@ def main():
         (f, s, make_body(f, s))
         for f in sorted((ROOT / split).iterdir())
         for s in SYSTEMS
-        if f.name + "_" + s not in state
+        if prefix(split) + f.name + "_" + s not in state
     ]
     with ThreadPoolExecutor(1 if split == "dev-12" else 4) as pool:
         list(pool.map(execute, jobs))

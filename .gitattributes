@@ -1,4 +1,9 @@
+* text=auto eol=lf
 *.pdf binary
+*.woff2 binary
+*.png binary
+eval/** -text
+docs/first_pass/** -text
 fixtures/benchmark_52/** -text
 fixtures/benchmark_v2/** -text
 fixtures/benchmark_v3/** -text

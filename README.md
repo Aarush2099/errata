@@ -2,6 +2,32 @@
 
 Every table, figure, and split checked against the raw data.
 
+## Live demo
+
+Live demo pending. Allow 30–60 seconds for a [Render Free](https://render.com/docs/free) cold start. Open Figure mismatch and expand the proof. All five samples and Reverify cost $0. The desk displays historical inference receipts. Only optional live uploads use visitor credits.
+
+## How a claim is checked
+
+```mermaid
+flowchart LR
+  A[Rendered pages + CSV headers] --> B[Direct Nebius Token Factory · Nemotron VL]
+  B --> C[Pure Python validator]
+  D[Raw CSV + splits] --> C
+  C --> E[Reproducible issue cards]
+```
+
+The extractor calls `nvidia/Nemotron-3.5-Super-VL` directly. A deterministic rule checks each claim against the raw data and returns PASS, DISCREPANCY or ABSTAIN. The web server never needs the project key.
+
+## Frozen synthetic benchmark
+
+| Study | Errata accuracy | Same model, text only | Errata clean false positives |
+|---|---:|---:|---:|
+| v1 | 29/40 (72.5%) | 26/40 (65.0%) | 1/10 |
+| v2 | 22/40 (55.0%) | 24/40 (60.0%) | 0/10 |
+| v3 | 37/40 (92.5%) | 22/40 (55.0%) | 0/10 |
+
+Each row uses different papers. On v3, Errata found 22/24 discrepancies with 22/22 precision, localized 8/8 planted chart errors and explained 6/6 evidence gaps. C08, C12 and C16 abstained because macro-F1 extraction omitted the prediction mapping for `output`. See the [frozen report](docs/benchmark_report.md) for limitations and receipts.
+
 ## Run the audit desk locally
 
 From C:\dev\errata in PowerShell with Python 3.14 and uv installed:
@@ -52,7 +78,7 @@ tokens per page cannot be established from those receipts.
 Use public or synthetic documents. Submit multipart fields paper.pdf,
 data.csv and splits.json. The web process never reads the spike .env.
 Session keys travel in X-Nebius-Api-Key for one submission and are never
-written to disk. Only page PNGs and extraction instructions go to Nebius.
+written to disk. Only page PNGs, CSV headers and extraction instructions go to Nebius.
 Use HTTPS outside localhost. The direct endpoint is
 https://api.tokenfactory.nebius.com/v1/chat/completions.
 
@@ -82,10 +108,10 @@ Run locally with Docker:
     docker run --rm -p 127.0.0.1:8000:8000 errata-desk
 
 render.yaml prepares a free Docker web service with automatic deployment
-off. No deployment was made. Use the platform HTTPS URL when deployed.
+off. Use /healthz to verify server_key_enabled is false.
 Do not add a service key to the public service. Non-loopback HOST or RENDER
 disables server-key use. The local-only opt-in variable ERRATA_SERVER_KEY
-is separate from the spike key. For local server-key calls,
+is separate from the spike key. Local server-key calls require ERRATA_ALLOW_SERVER_KEY=true. By default,
 ERRATA_MAX_SERVER_SPEND_USD defaults to 1.00. A SQLite ledger at
 local/usage.sqlite3 (override ERRATA_LEDGER) reserves one maximum-context
 request plus 20% before each call and releases unused headroom after valid

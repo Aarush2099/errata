@@ -34,6 +34,7 @@
         <label class="bundle"
           >Sample bundle<select id="sample" aria-label="Sample bundle"></select
         ></label>
+        <button id="benchmark" aria-haspopup="dialog">Benchmark</button>
         <button id="live" class="dark">↑ &nbsp; Live upload audit</button>
         <div class="export">
           <button id="md">↓ .md</button><button id="json">↓ .json</button>
@@ -75,12 +76,33 @@
       <span id="status" role="status">Loading verified receipts…</span
       ><span>ERRATA &nbsp; / &nbsp; RESEARCH AUDIT DESK</span>
     </footer>
+    <dialog id="evidence" aria-labelledby="bench-title">
+      <button id="dismiss" aria-label="Close benchmark">×</button>
+      <div class="eyebrow">FROZEN STUDY &nbsp; / &nbsp; holdout-40-v3</div>
+      <h2 id="bench-title">Benchmark evidence</h2>
+      <p>Same Nemotron model, 40 unseen synthetic papers. Errata checks visual claims in Python. The baseline judges extracted text and raw data directly.</p>
+      <table>
+        <thead><tr><th>Measure</th><th>Errata</th><th>Text only</th></tr></thead>
+        <tbody>
+          <tr><th>Verdict accuracy</th><td>92.5% (37/40)</td><td>55.0% (22/40)</td></tr>
+          <tr><th>Discrepancy precision</th><td>100.0% (22/22)</td><td>57.9% (22/38)</td></tr>
+          <tr><th>Clean false-positive rate</th><td>0.0% (0/10)</td><td>100.0% (10/10)</td></tr>
+          <tr><th>Correct abstentions</th><td>6/6</td><td>0/6</td></tr>
+          <tr><th>Exact single-mark localization</th><td>8/8</td><td>n/a</td></tr>
+          <tr><th>Exact evidence-level abstention</th><td>6/6</td><td>n/a</td></tr>
+          <tr><th>Mean latency per paper</th><td>2.35 s</td><td>1.06 s</td></tr>
+          <tr><th>Cost for 40 papers</th><td>$0.0487</td><td>$0.0410</td></tr>
+        </tbody>
+      </table>
+      <div class="trail">Separate frozen sets &nbsp; v1 72.5% → v2 55.0% → v3 92.5%</div>
+      <p><strong>Three missed verdicts.</strong> C08, C12 and C16 returned ABSTAIN. The macro-F1 extraction omitted <code>prediction_column</code> for the CSV header <code>output</code>.</p>
+    </dialog>
     <dialog id="drawer">
       <button id="close" aria-label="Close">×</button>
       <h2>Live upload audit</h2>
       <p>
         Use public or synthetic material only. On submission, this server sends
-        rendered pages directly to Nebius Token Factory. CSV and split data stay
+        rendered pages and CSV headers directly to Nebius Token Factory. CSV rows and split data stay
         on this server for validation in memory.
       </p>
       <form id="upload" autocomplete="off">

@@ -112,6 +112,20 @@ class API(unittest.TestCase):
         self.headers = {"X-Nebius-Api-Key": "test-marker"}
         self.url = "/api/audit/live"
 
+    @patch("src.web.app.request")
+    def test_health_and_lock(self, send):
+        for host, flag in [("127.0.0.1", "false"), ("0.0.0.0", "true")]:
+            with patch.dict(os.environ, HOST=host, ERRATA_ALLOW_SERVER_KEY=flag,
+                            ERRATA_SERVER_KEY="dummy"):
+                response = self.client.get("/healthz")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json(), {
+                    "status": "ok", "model": "nvidia/Nemotron-3.5-Super-VL",
+                    "server_key_enabled": False,
+                })
+                self.assertEqual(self.client.post(self.url, files=self.files).status_code, 429)
+        send.assert_not_called()
+
     def test_preloads(self):
         self.assertEqual(self.client.get("/").status_code, 200)
         samples = self.client.get("/api/samples").json()
@@ -186,7 +200,7 @@ class API(unittest.TestCase):
             patch.dict(
                 os.environ,
                 ERRATA_SERVER_KEY="dummy",
-                ERRATA_MAX_SERVER_SPEND_USD="0",
+                ERRATA_MAX_SERVER_SPEND_USD="0", HOST="localhost", ERRATA_ALLOW_SERVER_KEY="true",
                 ERRATA_LEDGER=tmp + "/cost.db",
             ),
         ):

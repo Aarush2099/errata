@@ -474,3 +474,35 @@ button[hidden] {
     width: 100%;
   }
 }
+
+#evidence {
+  margin: auto;
+  width: min(700px, 96vw);
+  max-height: 96dvh;
+  height: auto;
+  border: 1px solid var(--line);
+  padding: clamp(14px, 3vw, 32px);
+}
+#dismiss { float: right; font-size: 19px; }
+#evidence .eyebrow { color: var(--red); }
+#evidence h2 { font: 500 34px Newsreader; margin: 12px 0; }
+#evidence p { margin: 12px 0 0; line-height: 1.5; font-size: 14px; }
+#evidence table { margin: 20px 0; width: 100%; }
+#evidence :is(th,td) {
+  background: transparent;
+  color: var(--ink);
+  position: static;
+  white-space: normal;
+  padding: 8px 3px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  font: 13px var(--mono);
+}
+#evidence th:first-child { text-align: left; font: 500 13px Inter; }
+#evidence thead th { border-color: var(--ink); }
+#evidence tbody tr:first-child td { font-weight: 600; font-size: 16px; }
+#evidence tbody tr:first-child td:first-of-type { color: var(--green); }
+.trail { font: 13px var(--mono); }
+@media (max-width: 560px) {
+  #evidence table :is(th,td) { font-size: 11px; }
+}

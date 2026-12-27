@@ -243,6 +243,19 @@ def req_public():
     ) or bool(os.getenv("RENDER"))
 
 
+def server_key_enabled():
+    return (
+        not req_public()
+        and os.getenv("ERRATA_ALLOW_SERVER_KEY", "false").lower() == "true"
+        and bool(os.getenv("ERRATA_SERVER_KEY"))
+    )
+
+
+@app.get("/healthz")
+def health():
+    return dict(status="ok", model=MODEL, server_key_enabled=server_key_enabled())
+
+
 def run_live(files, byok):
     try:
         images = pages(files["paper.pdf"])
@@ -255,9 +268,7 @@ def run_live(files, byok):
         json.dumps(manifest, allow_nan=False, ensure_ascii=False).encode()
     except Exception:
         raise HTTPException(400, "Check PDF, page limit and split JSON.") from None
-    key = byok or os.getenv("ERRATA_SERVER_KEY")
-    if not byok and req_public():
-        raise HTTPException(429, LIMIT)
+    key = byok or (os.getenv("ERRATA_SERVER_KEY") if server_key_enabled() else None)
     if not key:
         raise HTTPException(429, LIMIT)
     if not key.isascii() or not key.isprintable() or " " in key:

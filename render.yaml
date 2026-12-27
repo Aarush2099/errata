@@ -4,9 +4,11 @@ services:
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
-    healthCheckPath: /api/samples
+    healthCheckPath: /healthz
     autoDeployTrigger: off
     envVars:
+      - key: ERRATA_ALLOW_SERVER_KEY
+        value: "false"
       - key: HOST
         value: "0.0.0.0"
       - key: MAX_LIVE_PAGES

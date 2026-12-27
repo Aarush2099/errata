@@ -264,6 +264,8 @@ for (const format of ["md", "json"])
     }
     a.click();
   };
+$("benchmark").onclick = () => $("evidence").showModal();
+$("dismiss").onclick = () => $("evidence").close();
 $("live").onclick = () => $("drawer").showModal();
 $("close").onclick = () => $("drawer").close();
 $("drawer").onclose = () => {

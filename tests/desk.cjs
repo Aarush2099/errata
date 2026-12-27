@@ -1,6 +1,7 @@
 const { chromium } = require("../local/node_modules/playwright"),
   assert = require("node:assert/strict");
 (async () => {
+  const origin = "http://127.0.0.1:" + (process.env.PORT || "8761");
   const browser = await chromium.launch({ channel: "msedge", headless: true });
   try {
     const p = await browser.newPage({
@@ -11,15 +12,18 @@ const { chromium } = require("../local/node_modules/playwright"),
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.name));
     await p.route("**/*", (route) =>
-      route.request().url().startsWith("http://127.0.0.1:8761/") &&
+      route.request().url().startsWith(origin + "/") &&
       !route.request().url().includes("/api/audit/live")
         ? route.continue()
         : route.abort(),
     );
-    await p.goto("http://127.0.0.1:8761");
+    await p.goto(origin);
     await p.waitForSelector("article.selected");
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: "local/desktop.png" });
+    await p.click("#benchmark");
+    await p.waitForSelector("#evidence:has-text('92.5%')");
+    await p.click("#dismiss");
     await p.click("article.selected summary");
     await p.waitForSelector("details[open] pre");
     await p.click("[data-id=csv]");

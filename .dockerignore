@@ -4,7 +4,10 @@
 !src/
 !src/**
 !fixtures/
-!fixtures/**
+!fixtures/__init__.py
+!fixtures/expected.py
+!fixtures/spike_5/
+!fixtures/spike_5/**
 !scripts/
 !scripts/run_spike.py
 !docs/

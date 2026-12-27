@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "page": 1,
+      "region": "Methods",
+      "field": "n_test",
+      "value": 200
+    },
+    {
+      "page": 1,
+      "region": "Methods",
+      "field": "seeds",
+      "value": [11, 22, 33]
+    },
+    {
+      "page": 1,
+      "region": "Methods",
+      "field": "disjoint",
+      "value": true
+    },
+    {
+      "page": 1,
+      "region": "Methods",
+      "field": "evaluation",
+      "value": "macro_f1_unweighted"
+    },
+    {
+      "page": 1,
+      "region": "Table 1",
+      "field": "runs",
+      "value": 3
+    },
+    {
+      "page": 1,
+      "region": "Table 1",
+      "field": "mean_f1",
+      "value": 84.00
+    },
+    {
+      "page": 1,
+      "region": "Figure 1",
+      "field": "baseline",
+      "value": 80.00
+    },
+    {
+      "page": 1,
+      "region": "Figure 1",
+      "field": "proposed",
+      "value": 95.00
+    }
+  ]
+}

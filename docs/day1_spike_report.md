@@ -1,7 +1,7 @@
 # Day 1 validation spike
 
 Offline validation completed on December 27, 2026. The five PDFs render at
-1237 x 1600 pixels each. No hosted inference was performed.
+1237 x 1600 pixels each. One direct live batch completed without retries.
 
 | Study | Reference check | Offline result |
 | --- | --- | --- |
@@ -46,14 +46,34 @@ No retries. The lock is created only after credential checks.
 
 ## Live measurements
 
-No API request was made. No local credential was detected. Total spend
-was $0. Returned model ID, latency, usage, per-case costs, projected cost,
-accuracy, clean false positives and extraction failures are unavailable.
+All five requests returned HTTP 200 and model ID nvidia/Nemotron-3.5-Super-VL.
+The endpoint was https://api.tokenfactory.nebius.com/v1/chat/completions.
+The runner measured request latency through receipt of the full response,
+excluding rendering. The [original model message contents](first_pass/)
+are saved by case without HTTP envelopes or credentials.
 
-| case_id | expected | live_verdict | match | latency_s | prompt_tokens | completion_tokens | actual_cost_usd | pixels |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| clean_control | PASS | unrun | - | - | - | - | - | 1237x1600 |
-| table_arithmetic_bug | DISCREPANCY | unrun | - | - | - | - | - | 1237x1600 |
-| split_leakage_bug | DISCREPANCY | unrun | - | - | - | - | - | 1237x1600 |
-| figure_mismatch_bug | DISCREPANCY | unrun | - | - | - | - | - | 1237x1600 |
-| insufficient_evidence_abstain | ABSTAIN | unrun | - | - | - | - | - | 1237x1600 |
+~~~
+nvidia/Nemotron-3.5-Super-VL | USD/M input 0.30 cached 0.06 output 0.90 | input allowance 16021 | output cap 4096
+5-page reserve incl. 20% cushion $0.05095620 | hard limit $2 | chart separation OK
+case_id | expected | live_verdict | match | latency_s | prompt_tokens | completion_tokens | actual_cost_usd | pixels | cached | exact | returned_model
+Clean false positives: 0 /1
+clean_control | PASS | PASS | True | 5.324 | 2127 | 1925 | 0.00237060 | 1237x1600 | 0 | 8/8 | nvidia/Nemotron-3.5-Super-VL
+table_arithmetic_bug | DISCREPANCY | DISCREPANCY | True | 4.378 | 2127 | 1504 | 0.00199170 | 1237x1600 | 0 | 8/8 | nvidia/Nemotron-3.5-Super-VL
+split_leakage_bug | DISCREPANCY | DISCREPANCY | True | 4.934 | 2127 | 1925 | 0.00237060 | 1237x1600 | 0 | 8/8 | nvidia/Nemotron-3.5-Super-VL
+figure_mismatch_bug | DISCREPANCY | DISCREPANCY | True | 5.393 | 2127 | 2117 | 0.00254340 | 1237x1600 | 0 | 8/8 | nvidia/Nemotron-3.5-Super-VL
+insufficient_evidence_abstain | ABSTAIN | ABSTAIN | True | 5.708 | 2127 | 2143 | 0.00256680 | 1237x1600 | 0 | 9/9 | nvidia/Nemotron-3.5-Super-VL
+Verdicts 5/5 | usage USD $0.01184310 | 50 projected $0.11843100
+~~~
+
+All 41 extracted fields matched the references. Verdict accuracy was 5/5
+with 0/1 false positives on the clean control. No parsing errors, schema
+misses or missing claims occurred. In the table case, Table 1 yielded
+87.00 versus 84.00 recomputed. In the figure case, Figure 1 yielded
+95.00 for Proposed versus 90.00 recomputed. Both disagreements were
+deliberate fixture defects. Neither was an extraction error. These five
+synthetic pages do not establish accuracy on real papers.
+
+Usage totaled 10,635 prompt tokens and 9,614 completion tokens with zero
+cached tokens reported by the runner. At the rates above the pre-tax
+usage cost is $0.01184310. Ten equivalent batches project to $0.11843100.
+No 50-case benchmark was run. Dashboard reconciliation remains separate.

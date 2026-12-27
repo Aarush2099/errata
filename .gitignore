@@ -1,0 +1,11 @@
+.env*
+*.key
+*.pem
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+local/

@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "verdict": {
+      "enum": [
+        "PASS",
+        "DISCREPANCY",
+        "ABSTAIN"
+      ]
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "const": 1
+                  },
+                  "region": {
+                    "const": "Methods"
+                  },
+                  "field": {
+                    "const": "n_test"
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "page",
+                  "region",
+                  "field",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "const": 1
+                  },
+                  "region": {
+                    "const": "Methods"
+                  },
+                  "field": {
+                    "const": "seeds"
+                  },
+                  "value": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "page",
+                  "region",
+                  "field",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "const": 1
+                  },
+                  "region": {
+                    "const": "Methods"
+                  },
+                  "field": {
+                    "const": "disjoint"
+                  },
+                  "value": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "page",
+                  "region",
+                  "field",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "const": 1
+                  },
+                  "region": {
+                    "const": "Methods"
+                  },
+                  "field": {
+                    "const": "evaluation"
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "page",
+                  "region",
+                  "field",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "const": 1
+                  },
+                  "region": {
+                    "const": "Methods"
+                  },
+                  "field": {
+                    "const": "external"
+                  },
+                  "value": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "page",
+                  "region",
+                  "field",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "const": 1
+                  },
+                  "region": {
+                    "const": "Table 1"
+                  },
+                  "field": {
+                    "const": "mean_f1"
+                  },
+                  "value": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "page",
+                  "region",
+                  "field",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "const": 1
+                  },
+                  "region": {
+                    "const": "Table 1"
+                  },
+                  "field": {
+                    "const": "runs"
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "page",
+                  "region",
+                  "field",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "const": 1
+                  },
+                  "region": {
+                    "const": "Figure 1"
+                  },
+                  "field": {
+                    "const": "proposed"
+                  },
+                  "value": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "page",
+                  "region",
+                  "field",
+                  "value"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "const": 1
+                  },
+                  "region": {
+                    "const": "Figure 1"
+                  },
+                  "field": {
+                    "const": "baseline"
+                  },
+                  "value": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "page",
+                  "region",
+                  "field",
+                  "value"
+                ]
+              }
+            ]
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "error",
+              "warning"
+            ]
+          },
+          "verdict": {
+            "enum": [
+              "PASS",
+              "DISCREPANCY",
+              "ABSTAIN"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "source",
+              "detail"
+            ]
+          }
+        },
+        "required": [
+          "claim",
+          "rule",
+          "severity",
+          "verdict",
+          "evidence"
+        ]
+      }
+    }
+  },
+  "required": [
+    "verdict",
+    "cards"
+  ]
+}

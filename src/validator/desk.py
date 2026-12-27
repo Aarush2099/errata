@@ -87,9 +87,20 @@ from src.validator.mapping import resolve, scale
 
 
 def evaluate(c, rows):
+    c = dict(c)
+    c.pop("_aggregates", None)
+    result = _evaluate(c, rows)
+    if c.get("_aggregates"):
+        result["raw_evidence"] += "; normalized_aggregate_filter=" + repr(
+            c["_aggregates"]
+        )
+    return result
+
+
+def _evaluate(c, rows):
     if rows:
         try:
-            c = resolve(c, list(rows[0]))
+            c.update(resolve(c, list(rows[0])))
         except (ValueError, TypeError, KeyError) as exc:
             return card(c, "MAPPING", "ABSTAIN", "Unavailable", str(exc))
     m = c["metric"]
@@ -101,7 +112,9 @@ def evaluate(c, rows):
             raise ValueError(rows.error)
         if c.get("reported_value") is None:
             raise ValueError("Unreadable reported value")
-        filt = c.get("filter", {})
+        from src.validator.mapping import scope
+
+        filt, c["_aggregates"] = scope(c.get("filter", {}), rows)
         if rows and any(k not in rows[0] for k in filt):
             raise ValueError("Unknown filter column")
         subset = [r for r in rows if all(r.get(k) == v for k, v in filt.items())]

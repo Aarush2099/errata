@@ -47,11 +47,18 @@ def resolve(c, headers):
         col = series
     col = exact(col)
     m = c["metric"].lower().strip()
-    if m == "count":
+    if m in ("count", "samples", "observations", "sample count"):
         m = "n"
     if m == col.casefold() and re.search(r"\bmean\b", title, re.I):
         m = "mean"
-    filters = dict(c.get("filter", {}))
+    filters = {}
+    for name, value in (c.get("filter") or {}).items():
+        key = exact(name)
+        if key in filters:
+            raise ValueError("Conflicting filter")
+        filters[key] = value
+        c["group_by"] = key
+        c["group"] = value
     key = c.get("group_by", "")
     value = c.get("group", "")
     if group and key and exact(group) != exact(key):
@@ -63,8 +70,6 @@ def resolve(c, headers):
         if not value or filters.get(key, value) != value:
             raise ValueError("Missing or conflicting group")
         filters[key] = value
-        c["group_by"] = key
-        c["group"] = value
     unit = c.get("unit", "").lower()
     percent = bool(
         PERCENT.search(title)
@@ -110,3 +115,25 @@ def scale(values, unit):
     if any(0 < x < 1 for x in nums):
         raise ValueError("Ambiguous CSV units")
     return D(1)
+
+
+SENTINELS = frozenset({"all", "overall", "total", "combined", "full", "pooled", "*"})
+
+
+def scope(filters, rows):
+    keep = {}
+    dropped = {}
+    for key, value in filters.items():
+        if not rows or any(key not in r for r in rows):
+            raise ValueError("Unknown filter column")
+        distinct = {
+            str(r[key]).strip()
+            for r in rows
+            if r[key] is not None and str(r[key]).strip()
+        }
+        val = str(value).strip()
+        if val not in distinct and val.casefold() in SENTINELS:
+            dropped[key] = val
+        else:
+            keep[key] = val
+    return keep, dropped
